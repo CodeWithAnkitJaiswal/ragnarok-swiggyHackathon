@@ -1,0 +1,109 @@
+@import "tailwindcss";
+
+/*
+ * Design tokens. The brand orange is sampled directly from the official Swiggy square logo asset
+ * (https://mcp.swiggy.com/builders/docs/operate/brand-guidelines/), not guessed. Tints are derived from it.
+ * Neutrals, veg/non-veg marks and state colours are generic.
+ */
+@theme {
+  --color-swiggy: #fd5004;
+  --color-swiggy-50: #fff4ee;
+  --color-swiggy-100: #ffe6d9;
+  --color-swiggy-200: #ffc9ad;
+  --color-swiggy-300: #ffa174;
+  --color-swiggy-600: #e04600;
+  --color-swiggy-700: #b83a00;
+  --color-ink: #1b1c20;
+  --color-ink-2: #4a4d57;
+  --color-ink-3: #7b7f8c;
+  --color-line: #e8e9ee;
+  --color-wash: #f4f5f8;
+  --color-veg: #0f8a43;
+  --color-nonveg: #b3261e;
+  --color-egg: #d19a00;
+  --color-good: #12805c;
+  --color-warn: #b7791f;
+  --color-bad: #c0392b;
+  --font-sans: "Segoe UI", system-ui, -apple-system, "Helvetica Neue", Roboto, Arial, sans-serif;
+  --shadow-card: 0 1px 2px rgba(20, 22, 30, 0.06), 0 6px 18px rgba(20, 22, 30, 0.06);
+  --shadow-lift: 0 10px 30px rgba(20, 22, 30, 0.14);
+}
+
+html,
+body {
+  height: 100%;
+}
+body {
+  margin: 0;
+  background: var(--color-wash);
+  color: var(--color-ink);
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+* {
+  box-sizing: border-box;
+}
+button {
+  font-family: inherit;
+  cursor: pointer;
+}
+button:disabled {
+  cursor: not-allowed;
+}
+:focus-visible {
+  outline: 2px solid var(--color-swiggy);
+  outline-offset: 2px;
+  border-radius: 6px;
+}
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  scrollbar-width: none;
+}
+.tabular {
+  font-variant-numeric: tabular-nums;
+}
+@keyframes pop {
+  0% {
+    transform: scale(0.96);
+    opacity: 0;
+  }
+  100% {
+    transform: scale(1);
+    opacity: 1;
+  }
+}
+@keyframes pulse-ring {
+  0% {
+    box-shadow: 0 0 0 0 rgba(253, 80, 4, 0.45);
+  }
+  100% {
+    box-shadow: 0 0 0 14px rgba(253, 80, 4, 0);
+  }
+}
+@keyframes flash {
+  0% {
+    background-color: rgba(253, 80, 4, 0.22);
+  }
+  100% {
+    background-color: transparent;
+  }
+}
+.flash {
+  animation: flash 1.4s ease-out;
+}
+.pulse-ring {
+  animation: pulse-ring 1.6s ease-out infinite;
+}
+.pop {
+  animation: pop 0.25s ease-out;
+}
+@media (prefers-reduced-motion: reduce) {
+  .flash,
+  .pulse-ring,
+  .pop {
+    animation: none;
+  }
+}
